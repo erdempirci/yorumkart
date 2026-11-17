@@ -14,6 +14,8 @@ Küçük işletmeler için: masadaki QR/NFC kart ve WhatsApp mesajıyla müşter
 
 ## Kurallar (tasarıma gömülü)
 - **Google İşletme Profili politikası:** Yorum karşılığında indirim/hediye yasak; yalnızca memnun müşteriyi Google'a yönlendirmek (review gating) yasak. Bu yüzden yıldız sorup mutsuzu ayıklayan bir akış YOK; herkes aynı Google butonunu görür.
+- **Açık yönlendirme yok:** Yorum bağlantısı yalnızca Google adreslerine (google.*, g.page, maps.app.goo.gl, goo.gl/maps) ya da Place ID'ye izin verir; `/r/<slug>/go` kayıtlı adresi her yönlendirmede yeniden doğrular. Aksi halde bir hesap basılı QR'ları kendi sitesine çevirebilirdi.
+- **Spam:** Geri bildirim formunda görünmez bir bal küpü alanı var; botların gönderdikleri sessizce atılır.
 - **KVKK:** Müşterinin tam telefon numarası saklanmaz (yalnızca son 4 hane). İşletme, mesaj göndermeden önce müşteriden iletişim izni almalı. Canlıya çıkmadan önce aydınlatma metni ve gizlilik politikası eklenmeli.
 
 ## Yerelde çalıştırma
@@ -32,6 +34,16 @@ Veritabanı ilk istekte `data/local.db` olarak otomatik oluşur.
    - `SESSION_SECRET=` (en az 32 karakter, `openssl rand -base64 48`)
    - `BASE_URL=https://alanadiniz.com`
 3. Alan adını bağla. QR kodlar `BASE_URL` ile üretilir; basılmadan önce alan adının kesinleştiğinden emin olun.
+
+## Tasarım
+Arayüz Cal.com tasarım diline dayanır ([VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) → `cal/DESIGN.md`): beyaz zemin, siyah birincil buton, gri katmanlı kartlar, Cal Sans başlık (OFL) + Inter gövde; ikisi de paketle gelir. Müşteri sayfası işletmenin kendi marka rengini kullanmaya devam eder.
+
+## Testler
+```bash
+npm test          # Vitest: Google adresi doğrulama, telefon, slug, şablon
+npm run typecheck
+```
+GitHub Actions her push'ta test, tip kontrolü ve derleme çalıştırır. Uygulama güvenlik başlıklarıyla (nosniff, X-Frame-Options, HSTS, Referrer-Policy) sunulur.
 
 ## Mimari
 - Next.js 14 (App Router, server actions) · TypeScript

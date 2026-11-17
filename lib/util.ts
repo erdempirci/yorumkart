@@ -22,12 +22,29 @@ export function token(n = 8) {
   return randomBytes(n).toString("base64url");
 }
 
-/** Google yorum bağlantısı: tam URL ya da Place ID kabul eder. */
+// Yorum bağlantısı yalnızca Google adreslerine gidebilir. Aksi halde herhangi bir hesap
+// /r/<slug>/go yönlendirmesini (ve basılı QR'ları) kendi sitesine çevirebilir (açık yönlendirme).
+const GOOGLE_HOSTS = /^(?:[a-z0-9-]+\.)*(?:google\.[a-z.]{2,6}|g\.page|goo\.gl)$/i;
+
+export function isGoogleUrl(u: string): boolean {
+  try {
+    const url = new URL(u);
+    if (url.protocol !== "https:") return false;
+    if (!GOOGLE_HOSTS.test(url.hostname)) return false;
+    // goo.gl yalnızca Haritalar kısa bağlantıları için (maps.app.goo.gl, goo.gl/maps)
+    if (/(^|\.)goo\.gl$/i.test(url.hostname) && !/^maps\.app\.goo\.gl$/i.test(url.hostname) && !url.pathname.startsWith("/maps")) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Google yorum bağlantısı: Google'a ait tam URL ya da Place ID kabul eder. */
 export function googleReviewUrl(input: string | null): string | null {
   if (!input) return null;
   const v = input.trim();
   if (!v) return null;
-  if (/^https?:\/\//i.test(v)) return v;
+  if (/^https?:\/\//i.test(v)) return isGoogleUrl(v) ? v : null;
   if (/^[A-Za-z0-9_-]{20,}$/.test(v)) return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(v)}`;
   return null;
 }

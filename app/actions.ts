@@ -53,7 +53,7 @@ export async function saveSettings(_: FormState, f: FormData): Promise<FormState
   const color = /^#[0-9a-fA-F]{6}$/.test(str(f, "color")) ? str(f, "color") : b.color;
   if (name.length < 2) return { error: "İşletme adını yazın." };
   const g = googleReviewUrl(googleInput);
-  if (googleInput && !g) return { error: "Google bağlantısı tam bir URL (https://...) ya da Place ID olmalı." };
+  if (googleInput && !g) return { error: "Google bağlantısı Google'a ait bir https adresi (g.page, maps.app.goo.gl, search.google.com…) ya da Place ID olmalı." };
   if (!template.includes("{link}")) return { error: "Mesaj şablonunda {link} geçmeli, yoksa müşteri sayfaya ulaşamaz." };
   await run("UPDATE businesses SET name = ?, google_url = ?, wa_template = ?, color = ? WHERE id = ?", [name, g, template, color, b.id]);
   revalidatePath("/panel", "layout");
@@ -82,6 +82,8 @@ export async function sendFeedback(_: FormState, f: FormData): Promise<FormState
   const message = str(f, "message").slice(0, 2000);
   const contact = str(f, "contact").slice(0, 120);
   const t = str(f, "t");
+  // Bal küpü: insanlar görmez, botlar doldurur. Sessizce başarılı dön.
+  if (str(f, "website")) return { ok: "Teşekkürler! Mesajınız doğrudan işletme sahibine iletildi." };
   if (message.length < 3) return { error: "Lütfen birkaç kelime yazın." };
   const b = await one<{ id: number }>("SELECT id FROM businesses WHERE slug = ?", [slug]);
   if (!b) return { error: "İşletme bulunamadı." };

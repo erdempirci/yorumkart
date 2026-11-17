@@ -1,3 +1,6 @@
+import "@fontsource-variable/inter";
+import "@fontsource/cal-sans/latin-400.css";
+import "@fontsource/cal-sans/latin-ext-400.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 

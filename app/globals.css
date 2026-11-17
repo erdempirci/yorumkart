@@ -1,22 +1,29 @@
 :root {
-  --bg: #f6f3ee;
+  /* Cal.com tasarım dili (VoltAgent/awesome-design-md → design-md/cal/DESIGN.md, MIT):
+     beyaz zemin, siyah birincil buton, gri katmanlı kartlar (12px), Cal Sans başlık + Inter gövde.
+     Renk yalnızca durum için; işletmenin kendi rengi yalnızca müşteri sayfasında kullanılır. */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --ink: #1c1f1d;
-  --muted: #6b716d;
-  --line: #e3ded5;
-  --brand: #1f6f5c;
+  --surface-soft: #f8f9fa;
+  --surface-card: #f5f5f5;
+  --ink: #111111;
+  --body: #374151;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --brand: #111111;
   --brand-ink: #ffffff;
-  --accent: #e8a33d;
-  --danger: #b4412f;
-  --ok: #2e7d4f;
-  --radius: 14px;
+  --accent: #f59e0b;
+  --danger: #ef4444;
+  --ok: #10b981;
+  --radius: 12px;
+  --display: "Cal Sans", "Inter Variable", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -115,3 +122,31 @@ details.private summary::-webkit-details-marker { display: none; }
   .qr { grid-template-columns: 1fr; justify-items: start; }
   .hide-sm { display: none; }
 }
+
+/* ── Cal.com katmanı ── */
+h1, h2, .logo, .stat .n, .steps .card b { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; }
+body { color: var(--body); }
+h1, h2, h3, .stat .n { color: var(--ink); }
+a { color: var(--ink); text-underline-offset: 3px; }
+.btn { border-radius: 8px; font-weight: 600; }
+.btn:hover { filter: none; background: #242424; }
+.btn.ghost { background: #fff; border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface-soft); }
+input, textarea, select { border-radius: 8px; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.card, .stat { background: var(--surface-card); border-color: transparent; }
+.card .card { background: #fff; }
+.logo i { background: var(--ink); border-radius: 6px; }
+.nav a.on, .nav a:hover { background: var(--surface-card); }
+.nav a.on { background: var(--ink); color: #fff; }
+th { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+.tag.g { background: #d1fae5; color: #047857; }
+.tag.y { background: #fef3c7; color: #b45309; }
+.msg.err { background: #fee2e2; color: #b91c1c; }
+.msg.ok { background: #d1fae5; color: #047857; }
+.footer { background: #101010; color: #a1a1aa; border-top: 0; padding: 32px 24px; border-radius: var(--radius) var(--radius) 0 0; margin-top: 24px; }
+.phone .screen { background: #fff; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rv-head h1, .rv-head h2, .rv-head h3 { color: inherit; }
+.hero h1 { margin-bottom: 1rem; }
