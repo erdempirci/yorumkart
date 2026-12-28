@@ -1,6 +1,7 @@
 import { requireBusiness } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { fmtDate } from "@/lib/util";
+import { canUseFeatures } from "@/lib/plan";
 import { RequestForm } from "@/components/request-form";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +10,7 @@ type Req = { id: number; customer_name: string | null; phone_last4: string | nul
 
 export default async function Istekler() {
   const b = await requireBusiness();
+  const locked = !canUseFeatures(b);
   const rows = await query<Req>(
     "SELECT id, customer_name, phone_last4, created_at, opened_at, clicked_at FROM requests WHERE business_id = ? ORDER BY id DESC LIMIT 100",
     [b.id],
@@ -17,7 +19,7 @@ export default async function Istekler() {
     <div className="two">
       <div className="card">
         <h2>WhatsApp ile yorum iste</h2>
-        <RequestForm disabled={!b.google_url} />
+        <RequestForm disabled={!b.google_url || locked} reason={locked ? "Deneme süreniz bitti. Devam etmek için aboneliği başlatın." : undefined} />
       </div>
       <div className="card">
         <h2>Gönderilen istekler</h2>

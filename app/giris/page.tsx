@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LegalLinks } from "@/components/legal-links";
 import { login } from "../actions";
 import { ActionForm, Submit } from "@/components/forms";
 
@@ -15,6 +16,7 @@ export default function Giris() {
         </ActionForm>
       </div>
       <p className="small muted" style={{ marginTop: 16 }}>Hesabınız yok mu? <Link href="/kayit">Ücretsiz deneyin</Link></p>
+      <LegalLinks style={{ marginTop: 24 }} />
     </div>
   );
 }

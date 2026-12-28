@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireBusiness } from "@/lib/auth";
 import { PanelNav } from "@/components/panel-nav";
+import { PlanBanner } from "@/components/plan-banner";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const b = await requireBusiness();
@@ -11,6 +12,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <form action="/cikis" method="post"><button className="btn ghost" type="submit">Çıkış</button></form>
       </header>
       <PanelNav />
+      <PlanBanner b={b} />
       <div style={{ marginTop: 16 }}>{children}</div>
     </div>
   );

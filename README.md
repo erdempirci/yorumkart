@@ -11,6 +11,9 @@ Küçük işletmeler için: masadaki QR/NFC kart ve WhatsApp mesajıyla müşter
 - Panel: son 30 gün sayfa açılma, Google'a yönlenme oranı, istek sayısı, özel notlar
 - WhatsApp/Facebook bağlantı önizleme botları sayılmaz
 - `/r/demo-kafe` satış görüşmeleri için hazır demo sayfası
+- **Yorum cevapla** (`/panel/cevap`): cevapsız Google yorumunu yapıştır → olumlu/nötr/şikâyet için 3 Türkçe cevap taslağı (şablon + konu tespiti, API gerekmez)
+- **Deneme ve abonelik:** 14 gün deneme; bitince panelde yorum isteme ve QR indirme kilitlenir, müşteri sayfası çalışmaya devam eder. Ödeme alınınca `npm run aktif-et -- <e-posta> <ay>` ile açılır
+- **Yasal metinler:** `/gizlilik` (KVKK aydınlatma), `/sartlar` (kullanım şartları); kayıtta şart onayı, WhatsApp isteğinde müşteri izni onayı
 
 ## Kurallar (tasarıma gömülü)
 - **Google İşletme Profili politikası:** Yorum karşılığında indirim/hediye yasak; yalnızca memnun müşteriyi Google'a yönlendirmek (review gating) yasak. Bu yüzden yıldız sorup mutsuzu ayıklayan bir akış YOK; herkes aynı Google butonunu görür.
@@ -33,6 +36,8 @@ Veritabanı ilk istekte `data/local.db` olarak otomatik oluşur.
    - `DATABASE_AUTH_TOKEN=...`
    - `SESSION_SECRET=` (en az 32 karakter, `openssl rand -base64 48`)
    - `BASE_URL=https://alanadiniz.com`
+   - `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `CONTACT_EMAIL` (yasal metinlerde görünür; boşsa sayfalarda "taslak" uyarısı çıkar)
+   - `SALES_WHATSAPP` (905xxxxxxxxx) ve `PRICE_MONTHLY` (ör. `499 TL + KDV`), abonelik sayfası için
 3. Alan adını bağla. QR kodlar `BASE_URL` ile üretilir; basılmadan önce alan adının kesinleştiğinden emin olun.
 
 ## Tasarım
@@ -52,7 +57,7 @@ GitHub Actions her push'ta test, tip kontrolü ve derleme çalıştırır. Uygul
 - Tablolar: `businesses`, `requests`, `feedback`, `events` (şema `lib/db.ts` içinde, açılışta kurulur)
 
 ## Yol haritası (sonraki adımlar)
-1. Ödeme: iyzico abonelik (aylık/yıllık), 14 gün deneme bitince kilit
+1. Ödeme: iyzico abonelik (aylık/yıllık) ile `aktif-et` betiğinin yerini alması (deneme kilidi hazır)
 2. Şifre sıfırlama e-postası (Resend)
 3. Google Business Profile API ile yorumları panele çekme + yapay zekâ ile Türkçe cevap taslağı (API erişimi Google onayı gerektirir)
 4. Yeni olumsuz özel not gelince işletme sahibine WhatsApp/e-posta bildirimi

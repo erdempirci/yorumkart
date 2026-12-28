@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { one, run, type Business } from "@/lib/db";
 import { endSession, requireBusiness, startSession } from "@/lib/auth";
+import { canUseFeatures, TRIAL_DAYS } from "@/lib/plan";
 import { baseUrl, DEFAULT_TEMPLATE, fillTemplate, googleReviewUrl, normalizeTrPhone, slugify, token } from "@/lib/util";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -18,6 +19,7 @@ export async function signup(_: FormState, f: FormData): Promise<FormState> {
   if (name.length < 2) return { error: "İşletme adını yazın." };
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: "Geçerli bir e-posta yazın." };
   if (password.length < 8) return { error: "Şifre en az 8 karakter olmalı." };
+  if (str(f, "terms") !== "1") return { error: "Devam etmek için kullanım şartlarını kabul edin." };
   if (await one("SELECT id FROM businesses WHERE email = ?", [email])) return { error: "Bu e-posta zaten kayıtlı." };
 
   let slug = slugify(name);
@@ -25,7 +27,8 @@ export async function signup(_: FormState, f: FormData): Promise<FormState> {
 
   const hash = await bcrypt.hash(password, 10);
   const { lastId } = await run(
-    "INSERT INTO businesses (slug, name, email, password_hash, wa_template) VALUES (?, ?, ?, ?, ?)",
+    `INSERT INTO businesses (slug, name, email, password_hash, wa_template, trial_ends_at, terms_accepted_at)
+     VALUES (?, ?, ?, ?, ?, datetime('now', '+${TRIAL_DAYS} days'), datetime('now'))`,
     [slug, name, email, hash, DEFAULT_TEMPLATE],
   );
   await startSession(lastId!);
@@ -64,6 +67,8 @@ export type RequestResult = { error?: string; waUrl?: string; link?: string };
 
 export async function createRequest(f: FormData): Promise<RequestResult> {
   const b = await requireBusiness();
+  if (!canUseFeatures(b)) return { error: "Deneme süreniz bitti. Yorum istemeye devam etmek için aboneliği başlatın." };
+  if (str(f, "consent") !== "1") return { error: "Göndermeden önce müşteriden WhatsApp ile iletişim izni aldığınızı onaylayın." };
   const name = str(f, "customer_name").slice(0, 60);
   const phone = normalizeTrPhone(str(f, "phone"));
   if (!phone) return { error: "Numara 05xx xxx xx xx biçiminde olmalı." };

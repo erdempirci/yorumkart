@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireBusiness } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { fmtDate } from "@/lib/util";
+import { canUseFeatures } from "@/lib/plan";
 import { RequestForm } from "@/components/request-form";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ type Fb = { id: number; message: string; contact: string | null; created_at: str
 
 export default async function Panel() {
   const b = await requireBusiness();
+  const locked = !canUseFeatures(b);
   const counts = await query<Count>(
     "SELECT type, COUNT(*) AS n FROM events WHERE business_id = ? AND created_at >= datetime('now', '-30 days') GROUP BY type",
     [b.id],
@@ -58,7 +60,7 @@ export default async function Panel() {
         <div className="card">
           <h2>Hızlı yorum iste</h2>
           <p className="muted small">Müşteri çıkarken numarasını yazın, mesaj hazır gelsin.</p>
-          <RequestForm disabled={!b.google_url} />
+          <RequestForm disabled={!b.google_url || locked} reason={locked ? "Deneme süreniz bitti. Devam etmek için aboneliği başlatın." : undefined} />
         </div>
         <div className="card">
           <h2>Size özel notlar</h2>

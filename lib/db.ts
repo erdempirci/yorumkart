@@ -13,7 +13,10 @@ const SCHEMA = [
     google_url TEXT,
     wa_template TEXT,
     color TEXT NOT NULL DEFAULT '#1f6f5c',
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    trial_ends_at TEXT,
+    paid_until TEXT,
+    terms_accepted_at TEXT
   )`,
   `CREATE TABLE IF NOT EXISTS requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,12 +62,27 @@ function getClient(): Client {
   return client;
 }
 
+// Eski veritabanlarına sonradan eklenen sütunlar (CREATE TABLE IF NOT EXISTS bunları eklemez).
+const ADDED_COLUMNS: Record<string, string[]> = {
+  businesses: ["trial_ends_at TEXT", "paid_until TEXT", "terms_accepted_at TEXT"],
+};
+
 async function ensureSchema() {
   if (!ready) {
     ready = (async () => {
       const c = getClient();
       for (const stmt of SCHEMA) await c.execute(stmt);
-    })();
+      for (const [table, cols] of Object.entries(ADDED_COLUMNS)) {
+        const info = await c.execute(`PRAGMA table_info(${table})`);
+        const have = new Set(info.rows.map((r) => String(r.name)));
+        for (const col of cols) {
+          if (!have.has(col.split(" ")[0])) await c.execute(`ALTER TABLE ${table} ADD COLUMN ${col}`);
+        }
+      }
+    })().catch((e) => {
+      ready = null;
+      throw e;
+    });
   }
   return ready;
 }
@@ -96,4 +114,7 @@ export type Business = {
   wa_template: string | null;
   color: string;
   created_at: string;
+  trial_ends_at: string | null;
+  paid_until: string | null;
+  terms_accepted_at: string | null;
 };

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { one, run, DEMO_SLUG, type Business } from "@/lib/db";
 import { isBot, sourceOf } from "@/lib/track";
 import { FeedbackForm } from "@/components/feedback-form";
+import { LegalLinks } from "@/components/legal-links";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +61,7 @@ export default async function ReviewPage({ params, searchParams }: Props) {
         <p className="small muted" style={{ textAlign: "center" }}>
           Google&apos;da her türlü yorumu yazabilirsiniz. Bu sayfa yorum karşılığında hediye veya indirim sunmaz.
         </p>
+        <LegalLinks />
       </div>
     </main>
   );

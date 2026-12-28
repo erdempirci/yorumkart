@@ -81,7 +81,7 @@ textarea { min-height: 96px; resize: vertical; }
 .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 34ch; }
 .phone { background: #111; border-radius: 34px; padding: 12px; max-width: 290px; margin: 0 auto; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
 .phone .screen { background: var(--bg); border-radius: 24px; overflow: hidden; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 48px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0 48px; }
 .steps .card b { display: block; font-size: 1.6rem; color: var(--brand); }
 .footer { padding: 32px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
 
@@ -150,3 +150,11 @@ th { text-transform: none; letter-spacing: 0; font-size: .82rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .rv-head h1, .rv-head h2, .rv-head h3 { color: inherit; }
 .hero h1 { margin-bottom: 1rem; }
+
+/* Yasal metinler */
+.legal h2 { margin-top: 24px; font-size: 1.15rem; }
+.legal p, .legal li { line-height: 1.6; }
+.legal ul { padding-left: 20px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.check input { width: auto; margin-top: 3px; }
+.banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }

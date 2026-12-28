@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/panel", label: "Özet" },
   { href: "/panel/istekler", label: "Yorum iste" },
+  { href: "/panel/cevap", label: "Yorum cevapla" },
   { href: "/panel/ayarlar", label: "Ayarlar & QR" },
+  { href: "/panel/abonelik", label: "Abonelik" },
 ];
 
 export function PanelNav() {

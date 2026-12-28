@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { currentBusiness } from "@/lib/auth";
+import { LegalLinks } from "@/components/legal-links";
 
 export default async function Home() {
   const b = await currentBusiness();
@@ -45,10 +46,12 @@ export default async function Home() {
         <div className="card"><b>1</b><h3>Kartı masaya koyun</h3><p className="muted">QR/NFC stand müşteriyi doğrudan Google yorum ekranına götürür. Uygulama indirmek gerekmez.</p></div>
         <div className="card"><b>2</b><h3>WhatsApp ile hatırlatın</h3><p className="muted">Hizmetten sonra numarayı yazın, hazır mesaj kendi WhatsApp&apos;ınızdan gitsin.</p></div>
         <div className="card"><b>3</b><h3>Panelden takip edin</h3><p className="muted">Kaç kişi açtı, kaçı Google&apos;a geçti, kim size özel not bıraktı, hepsi tek ekranda.</p></div>
+        <div className="card"><b>4</b><h3>Yorumlara cevap verin</h3><p className="muted">Cevapsız yorumu yapıştırın; olumlu, nötr ya da şikâyet için üç hazır Türkçe cevap taslağı saniyeler içinde gelsin.</p></div>
       </section>
 
       <footer className="footer">
         YorumKart, Google İşletme Profili kurallarına uygundur: herkese Google&apos;da yorum yazma seçeneği sunulur, yorum karşılığında indirim veya hediye verilmez.
+        <LegalLinks style={{ marginTop: 8 }} />
       </footer>
     </div>
   );
